@@ -5,6 +5,7 @@ import {
   getUsers,
   getUserById,
 } from "./user.service.js";
+import { Prisma } from "../../generated/prisma/client.js";
 
 const createUserSchema = z.object({
   email: z.email(),
@@ -32,7 +33,17 @@ export async function registerUser(req: Request, res: Response) {
       message: "User created successfully",
       data: user,
     });
-  } catch (error) {
+  }    catch (error) {
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === "P2002"
+    ) {
+      return res.status(409).json({
+        status: "error",
+        message: "An account with this email already exists",
+      });
+    }
+
     console.error("Register user error:", error);
 
     return res.status(500).json({
@@ -40,6 +51,7 @@ export async function registerUser(req: Request, res: Response) {
       message: "Internal server error",
     });
   }
+   
 }
 
 export async function listUsers(req: Request, res: Response) {
