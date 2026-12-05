@@ -1,9 +1,11 @@
 import type { Request, Response } from "express";
 import { z } from "zod";
 import { loginUser } from "./auth.service.js";
+import type { AuthenticatedRequest } from "../../middleware/auth.middleware.js";
+import { prisma } from "../../config/database.js";
 
 const loginSchema = z.object({
-  email: z.string().email(),
+  email: z.email(),
   password: z.string().min(1),
 }).strict();
 
@@ -36,6 +38,45 @@ export async function login(req: Request, res: Response) {
     });
   } catch (error) {
     console.error("Login error:", error);
+
+    return res.status(500).json({
+      status: "error",
+      message: "Internal server error",
+    });
+  }
+}
+export async function getCurrentUser(
+  req: AuthenticatedRequest,
+  res: Response
+) {
+  try {
+    const user = await prisma.user.findUnique({
+      where: {
+        id: req.user!.userId,
+      },
+      select: {
+        id: true,
+        email: true,
+        firstName: true,
+        lastName: true,
+        role: true,
+        createdAt: true,
+      },
+    });
+
+    if (!user) {
+      return res.status(404).json({
+        status: "error",
+        message: "User not found",
+      });
+    }
+
+    return res.status(200).json({
+      status: "success",
+      data: user,
+    });
+  } catch (error) {
+    console.error("Get current user error:", error);
 
     return res.status(500).json({
       status: "error",
