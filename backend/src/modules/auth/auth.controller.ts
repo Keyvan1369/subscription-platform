@@ -84,3 +84,16 @@ export async function getCurrentUser(
     });
   }
 }
+export function getAdminDashboard(
+  req: AuthenticatedRequest,
+  res: Response
+) {
+  return res.status(200).json({
+    status: "success",
+    message: "Welcome to the Admin Dashboard",
+    data: {
+      userId: req.user!.userId,
+      role: req.user!.role,
+    },
+  });
+}
