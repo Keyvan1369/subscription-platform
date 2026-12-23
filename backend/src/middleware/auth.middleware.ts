@@ -3,9 +3,11 @@ import jwt from "jsonwebtoken";
 
 import { JWT_SECRET } from "../config/jwt.js";
 
+export type UserRole = "USER" | "ADMIN";
+
 interface AuthPayload {
   userId: string;
-  role: "USER" | "ADMIN";
+  role: UserRole;
 }
 
 export interface AuthenticatedRequest extends Request {
