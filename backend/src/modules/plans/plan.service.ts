@@ -1,12 +1,6 @@
 import { prisma } from "../../config/database.js";
+import type { CreatePlanInput } from "./plan.validation.js";
 
-interface CreatePlanInput {
-  name: string;
-  description?: string;
-  price: string;
-  currency?: string;
-  interval: "MONTHLY" | "YEARLY";
-}
 
 // Create a new plan
 export async function createPlan(data: CreatePlanInput) {
