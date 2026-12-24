@@ -4,6 +4,7 @@ import helmet from "helmet";
 import userRoutes from "./modules/users/user.routes.js";
 import authRoutes from "./modules/auth/auth.routes.js";
 import planRoutes from "./modules/plans/plan.routes.js";
+import subscriptionRoutes from "./modules/subscriptions/subscription.routes.js";
 
 const app = express();
 
@@ -21,5 +22,6 @@ app.get("/api/health", (req, res) => {
 app.use("/api/users", userRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/plans", planRoutes);
+app.use("/api/subscriptions", subscriptionRoutes);
 
 export default app;
