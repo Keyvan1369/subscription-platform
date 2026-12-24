@@ -1,5 +1,6 @@
 import { prisma } from "../../config/database.js";
-import type { CreatePlanInput } from "./plan.validation.js";
+import type { CreatePlanInput , UpdatePlanInput} from "./plan.validation.js";
+
 
 
 // Create a new plan
@@ -50,5 +51,15 @@ export async function deactivatePlan(id: string) {
     data: {
       isActive: false,
     },
+  });
+}
+// Update an existing plan
+export async function updatePlan(
+  id: string,
+  data: UpdatePlanInput
+) {
+  return prisma.plan.update({
+    where: { id },
+    data,
   });
 }
