@@ -16,6 +16,11 @@ export const createPlanSchema = z.object({
 }).strict();
 
 export const updatePlanSchema = createPlanSchema
+  .pick({
+    name: true,
+    description: true,
+    price: true,
+  })
   .partial()
   .refine(
     (data) => Object.keys(data).length > 0,
