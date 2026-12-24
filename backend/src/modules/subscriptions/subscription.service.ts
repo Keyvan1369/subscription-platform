@@ -87,3 +87,37 @@ export async function createSubscription(
     throw error;
   }
 }
+// Get subscriptions belonging to a specific user
+export async function getUserSubscriptions(userId: string) {
+  return prisma.subscription.findMany({
+    where: {
+      userId,
+    },
+    include: {
+      plan: true,
+    },
+    orderBy: {
+      createdAt: "desc",
+    },
+  });
+}
+
+// Get all subscriptions for administrators
+export async function getAllSubscriptions() {
+  return prisma.subscription.findMany({
+    include: {
+      plan: true,
+      user: {
+        select: {
+          id: true,
+          email: true,
+          firstName: true,
+          lastName: true,
+        },
+      },
+    },
+    orderBy: {
+      createdAt: "desc",
+    },
+  });
+}
