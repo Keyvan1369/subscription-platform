@@ -9,7 +9,7 @@ import {
   deactivatePlan,
 } from "./plan.service.js";
 
-import { createPlanSchema } from "./plan.validation.js";
+import { createPlanSchema, updatePlanSchema } from "./plan.validation.js";
 
 // POST /api/plans
 export async function registerPlan(req: Request, res: Response) {
@@ -139,6 +139,58 @@ export async function disablePlan(req: Request, res: Response) {
     }
 
     console.error("Deactivate plan error:", error);
+
+    return res.status(500).json({
+      status: "error",
+      message: "Internal server error",
+    });
+  }
+}
+// PATCH /api/plans/:id
+export async function editPlan(
+  req: Request,
+  res: Response
+) {
+  try {
+    const id = String(req.params.id);
+
+    const validation = updatePlanSchema.safeParse(req.body);
+
+    if (!validation.success) {
+      return res.status(400).json({
+        status: "error",
+        message: "Invalid plan data",
+        errors: validation.error.issues,
+      });
+    }
+
+    const plan = await updatePlan(id, validation.data);
+
+    return res.status(200).json({
+      status: "success",
+      message: "Plan updated successfully",
+      data: plan,
+    });
+  } catch (error) {
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError
+    ) {
+      if (error.code === "P2025") {
+        return res.status(404).json({
+          status: "error",
+          message: "Plan not found",
+        });
+      }
+
+      if (error.code === "P2002") {
+        return res.status(409).json({
+          status: "error",
+          message: "A plan with this name already exists",
+        });
+      }
+    }
+
+    console.error("Update plan error:", error);
 
     return res.status(500).json({
       status: "error",
