@@ -6,6 +6,7 @@ import {
   listAllPlans,
   showPlan,
   disablePlan,
+  editPlan
 } from "./plan.controller.js";
 
 import { authenticateToken } from "../../middleware/auth.middleware.js";
@@ -36,6 +37,12 @@ router.patch(
   authenticateToken,
   authorizeRoles("ADMIN"),
   disablePlan
+);
+router.patch(
+  "/:id",
+  authenticateToken,
+  authorizeRoles("ADMIN"),
+  editPlan
 );
 
 // Public plan details
