@@ -7,6 +7,7 @@ import {
   getAllPlans,
   getPlanById,
   deactivatePlan,
+  updatePlan
 } from "./plan.service.js";
 
 import { createPlanSchema, updatePlanSchema } from "./plan.validation.js";
